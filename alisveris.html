@@ -30,7 +30,9 @@ h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:8px}
 .filters .on{border-color:var(--ink);background:#ffe9c7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.item svg{display:block;width:100%;height:160px;background:#f1ede3}
+.item img{display:block;width:100%;height:200px;object-fit:cover;background:#fff}
+#credits{font-size:.85rem;margin-top:8px}
+#credits a{color:inherit}
 .item div{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
 .item h3{font-size:1.1rem}
 .price{font:800 1.3rem Manrope,sans-serif;margin:auto 0 10px;padding-top:8px}
@@ -82,22 +84,38 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}
     <p id="done" role="status" hidden></p>
   </section>
 </main>
-<footer><div class="wrap">© 2026 Keko Ahmet İnşaat</div></footer>
+<footer><div class="wrap">© 2026 Keko Ahmet İnşaat<p id="credits"></p></div></footer>
 
 <script>
 // 1) Ürün listesi: yeni ürün eklemek için buraya bir satır ekle
 const products = [
-  {id:1, name:'Çimento', unit:'50 kg torba', price:260, cat:'Kaba yapı', art:'<path d="M70 25h60l6 12-4 95H68l-4-95z" fill="#b9b3a6"/><path d="M66 62h68v36H66z" fill="#d88a20"/>'},
-  {id:2, name:'Delikli tuğla', unit:'100 adet', price:950, cat:'Kaba yapı', art:'<path d="M35 55h130v60H35z" fill="#c4623a"/><path d="M50 68h28v14H50zm36 0h28v14H86zm36 0h28v14h-28zM50 90h28v14H50zm36 0h28v14H86zm36 0h28v14h-28z" fill="#7d3519"/>'},
-  {id:3, name:'İnşaat demiri', unit:'12 mm, 12 metre', price:420, cat:'Kaba yapı', art:'<path d="M25 110 165 40M30 122 170 52M35 134 175 64" stroke="#6d6f73" stroke-width="8" stroke-dasharray="9 2"/>'},
-  {id:4, name:'Gazbeton blok', unit:'1 adet', price:75, cat:'Kaba yapı', art:'<path d="m40 65 25-20h100l-25 20z" fill="#fff"/><path d="M40 65h100v55H40z" fill="#d9d8d3"/><path d="m140 65 25-20v55l-25 20z" fill="#b5b3ac"/>'},
-  {id:5, name:'İç cephe boyası', unit:'15 litre, beyaz', price:1450, cat:'İnce yapı', art:'<path d="M65 55a35 35 0 0 1 70 0" fill="none" stroke="#777" stroke-width="4"/><path d="M60 52h80l-6 82H66z" fill="#fff"/><path d="M62 75h76l-3 34H65z" fill="#3f7fae"/>'},
-  {id:6, name:'Yer seramiği', unit:'1 m²', price:380, cat:'İnce yapı', art:'<path d="M55 30h43v43H55zm47 0h43v43h-43zM55 77h43v43H55zm47 0h43v43h-43z" fill="#c9b596"/><path d="M55 73 98 30v43zM102 120l43-43v43z" fill="#b39c78"/>'},
-  {id:7, name:'Saten alçı', unit:'25 kg torba', price:190, cat:'İnce yapı', art:'<path d="M70 25h60l6 12-4 95H68l-4-95z" fill="#fff"/><path d="M66 62h68v36H66z" fill="#4f8a5b"/>'},
-  {id:8, name:'Baret', unit:'1 adet', price:220, cat:'El aletleri', art:'<path d="M55 100a45 48 0 0 1 90 0z" fill="#f2b21b"/><path d="M92 50h16v50H92z" fill="#d6960a"/><path d="M42 98h116v12H42z" fill="#d6960a"/>'},
-  {id:9, name:'El arabası', unit:'1 adet', price:1850, cat:'El aletleri', art:'<path d="M45 50h95l-22 42H70z" fill="#3f7fae"/><path d="m140 50 35-10M75 92l-8 34M112 92l20 34" stroke="#444" stroke-width="6"/><circle cx="66" cy="116" r="17" fill="#333"/><circle cx="66" cy="116" r="6" fill="#bbb"/>'},
-  {id:10, name:'Çekiç', unit:'500 gram', price:240, cat:'El aletleri', art:'<path d="M94 55h13v80H94z" fill="#b5793f"/><path d="M65 32h58q17 4 20 22h-20v4H65z" fill="#63666b"/>'}
+  {id:1, name:'Çimento', unit:'50 kg torba', price:260, cat:'Kaba yapı'},
+  {id:2, name:'Delikli tuğla', unit:'100 adet', price:950, cat:'Kaba yapı'},
+  {id:3, name:'İnşaat demiri', unit:'12 mm, 12 metre', price:420, cat:'Kaba yapı'},
+  {id:4, name:'Gazbeton blok', unit:'1 adet', price:75, cat:'Kaba yapı'},
+  {id:5, name:'İç cephe boyası', unit:'15 litre, beyaz', price:1450, cat:'İnce yapı'},
+  {id:6, name:'Yer seramiği', unit:'1 m²', price:380, cat:'İnce yapı'},
+  {id:7, name:'Astar boya', unit:'3,5 litre', price:620, cat:'İnce yapı'},
+  {id:8, name:'Baret', unit:'1 adet', price:220, cat:'El aletleri'},
+  {id:9, name:'El arabası', unit:'1 adet', price:1850, cat:'El aletleri'},
+  {id:10, name:'Çekiç', unit:'500 gram', price:240, cat:'El aletleri'}
 ];
+
+// Ürün fotoğrafları: [adres, fotoğrafçı, lisans, kaynak]
+const wiki = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+const page = 'https://commons.wikimedia.org/w/index.php?curid=';
+const photos = {
+  1:[wiki + 'Cement_bags.jpg?width=500', 'StaraBlazkova', 'CC BY-SA 3.0', page + '4440519'],
+  2:[wiki + 'Clay_being_dried_before_going_to_furnace.jpg?width=500', 'Jonathan Wilkins', 'CC BY-SA 3.0', page + '40222609'],
+  3:[wiki + 'Rebar_and_shingles.jpg?width=500', 'tanakawho', 'CC BY 2.0', page + '1014590'],
+  4:[wiki + 'Porenbeton.jpg?width=500', 'MelKo21', 'CC BY-SA 4.0', page + '121814529'],
+  5:[wiki + 'Paint_bucket_and_brush.jpg?width=500', 'Ionenlaser', 'CC0', page + '127866937'],
+  6:[wiki + 'Bathroom_Floor_Tile.jpg?width=500', 'Fanti Salms', 'CC BY-SA 4.0', page + '134574060'],
+  7:[wiki + 'Behr_paint_bucket.jpg?width=500', 'Jordano53', 'CC BY-SA 4.0', page + '91464781'],
+  8:['https://live.staticflickr.com/7003/6676098623_a9dcdf3fc4_b.jpg', 'srippon', 'CC BY-SA 2.0', 'https://www.flickr.com/photos/54131775@N00/6676098623'],
+  9:[wiki + 'Wheelbarrow.jpg?width=500', 'Sannse', 'CC BY-SA 3.0', page + '188952'],
+  10:[wiki + 'Magnum_25116_claw_hammer_(cropped,_dust_removed).jpg?width=500', 'Santeri Viinamäki', 'CC BY-SA 4.0', page + '204287880']
+};
 
 // 2) Sepet: {ürünId: adet}. Tarayıcıda saklanır, sayfa yenilense de kaybolmaz
 let cart = {};
@@ -114,7 +132,7 @@ function drawProducts() {
     `<button class="btn ${c === category ? 'on' : ''}" data-cat="${c}" aria-pressed="${c === category}">${c}</button>`).join('');
   $('grid').innerHTML = products.filter(p => category === 'Tümü' || p.cat === category).map(p => `
     <article class="item">
-      <svg viewBox="0 0 200 160" role="img" aria-label="${p.name}">${p.art}</svg>
+      <img src="${photos[p.id][0]}" alt="${p.name}">
       <div><h3>${p.name}</h3><span class="muted">${p.unit}</span>
       <span class="price">${money(p.price)}</span>
       <button class="btn" data-buy="${p.id}">Satın al</button></div>
@@ -152,6 +170,9 @@ document.addEventListener('click', e => {
   if (d.change) { cart[d.id] += Number(d.change); if (cart[d.id] < 1) delete cart[d.id]; drawCart(); }
   if (d.remove) { delete cart[d.remove]; drawCart(); }
 });
+
+// Fotoğraf sahiplerini sayfanın altına yaz
+$('credits').innerHTML = 'Fotoğraflar: ' + Object.values(photos).map(f => `<a href="${f[3]}">${f[1]} (${f[2]})</a>`).join(', ');
 
 // 6) Siparişi tamamla: bilgiler hiçbir yere gönderilmez
 $('order').addEventListener('submit', e => {
