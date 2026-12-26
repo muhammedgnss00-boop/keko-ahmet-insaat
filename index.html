@@ -26,8 +26,8 @@
     nav a{text-decoration:none;color:#55524c;font-size:.94rem;font-weight:600;transition:.2s}
     nav a:hover{color:var(--gold2)}
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:700;transition:.2s}
-    .primary{background:var(--gold);color:white}
-    .primary:hover{background:var(--gold2);transform:translateY(-2px)}
+    .primary{background:#fff;color:var(--ink);border-color:var(--ink)}
+    .primary:hover{background:#dcdad4;transform:translateY(-2px)}
     .outline{border-color:#d8d4ca;color:var(--ink);background:transparent}
     .outline:hover{border-color:var(--ink)}
     .hero{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:center;padding:76px 0 58px;position:relative}
@@ -90,7 +90,7 @@
     .contact-form input,.contact-form textarea{width:100%;padding:14px 15px;border:1px solid #dedad1;border-radius:10px;background:#fbfaf7;color:var(--ink);font:inherit;outline:none}
     .contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
     .contact-form textarea{resize:vertical;min-height:112px}
-    .contact-form .btn{width:100%;border:0}
+    .contact-form .btn{width:100%}
     .form-note{font-size:.75rem;color:var(--muted)}
     footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:.86rem}
     footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
@@ -213,7 +213,7 @@
         <input id="phone" type="tel" placeholder="Telefon Numaranız" required>
         <textarea id="message" placeholder="Projeniz hakkında kısa bilgi..." required></textarea>
         <button class="btn primary" type="submit">WhatsApp ile Teklif İste</button>
-        <p class="form-note">Gönder butonu WhatsApp üzerinden mesaj taslağı açar. Telefon ve e-posta bilgilerini yayına almadan önce güncelleyin.</p>
+        <p class="form-note">Gönder butonu WhatsApp üzerinden mesaj taslağı açar.</p>
       </form>
     </div>
   </section>
